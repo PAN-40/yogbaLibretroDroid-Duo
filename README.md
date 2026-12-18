@@ -12,7 +12,7 @@
 - 游戏画面、存档、金手指、菜单等所有操作都挤在同一块屏幕上，双屏掌机的下半块屏幕利用不起来；
 - 从下屏点击图标启动时，游戏也会跑在下屏，与其它双屏软件的使用习惯不一致。
 
-为了在不破坏悠GBA 原有体验的前提下把下屏用起来，也为了不直接改动上游、不影响原版悠GBA 的正常使用，我们 fork 出本仓库，在 `dev-yogba` 分支上专门维护 RP Duo 的专项优化。
+为了在不破坏悠GBA 原有体验的前提下把下屏用起来，也为了不直接改动上游、不影响原版悠GBA 的正常使用，fork 出本仓库，在 `dev-yogba` 分支上专门维护 RP Duo 的专项优化。
 
 ## RP Duo 专项优化内容
 
@@ -85,7 +85,7 @@
 
 ## 致谢与参考
 
-- [yozan233/yogbaLibretroDroid](https://github.com/yozan233/yogbaLibretroDroid) —— 悠GBA 使用的 LibretroDroid 分支（直接上游）
+- [yozan233/yogbaLibretroDroid](https://github.com/yozan233/yogbaLibretroDroid) —— 悠GBA 使用的 LibretroDroid 分支
 - [Swordfish90/LibretroDroid](https://github.com/Swordfish90/LibretroDroid) —— LibretroDroid 原始项目
 - [kyannon/gba-ds](https://github.com/kyannon/gba-ds) —— 双屏（DisplayManager + Presentation）实现参考
 - [zjz1012/rp-duo-dev-notes](https://github.com/zjz1012/rp-duo-dev-notes) —— RP Duo 双屏开发笔记参考
