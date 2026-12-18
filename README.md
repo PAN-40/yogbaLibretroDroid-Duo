@@ -31,6 +31,8 @@
 
 ### 副屏控制面板
 
+界面按 **Material Design 3** 规范设计（基线深色紫色方案）：64dp 两行顶栏、分段式快捷倍速按钮、tonal / outlined 按钮、底部导航栏胶囊指示器、存档卡、金手指开关列表、snackbar 与圆角确认框；图标使用 Material Symbols 位图（`rpduo/icons/`），设计规范与设计稿见 `rpduo/design/`。
+
 **工具页**
 
 - 快捷倍速：0.2× / 0.5× / 1× / 3× / 8× / 16×（档位取自应用设置），与原生速度条**双向同步**；
@@ -79,6 +81,8 @@
 | `docs/` | yoGBA 官网静态页面（来自上游） |
 | `rpduo/dualscreen/` | 悠GBA-DS 副屏双屏改造的 Java 源码（`com.poketools.gba.emulator.dualscreen` 包） |
 | `rpduo/mask/` | RP Duo 定制侧边遮罩（PNG 源图 + 合成预览图） |
+| `rpduo/icons/` | 副屏面板使用的 Material Symbols 图标 PNG（打包进 APK 的 `assets/icons/`） |
+| `rpduo/design/` | 副屏 UI 设计稿（工具 / 存档 / 金手指 + 总览）与 Material Design 3 设计规范 |
 | `rpduo/README.md` | 双屏改造源码说明 |
 
 > 说明：悠GBA 应用本体未开源。本 fork 的 RP Duo 改造以「在 APK 中追加双屏控制面板类 + 少量入口钩子」的方式实现，所有对原应用/模拟器的调用都走反射并捕获异常；LibretroDroid 库本体与上游保持同步。

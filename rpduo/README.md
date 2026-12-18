@@ -12,7 +12,9 @@
 | 文件 | 作用 |
 | --- | --- |
 | `dualscreen/DualScreenManager.java` | 双屏调度中心：`install()` 注册 `ActivityLifecycleCallbacks`；枚举显示器并选出副屏；在 `EmulatorActivity` 生命周期内创建 / 隐藏 / 恢复 `ControlPanelPresentation`；`relocateOnResume()` 用 launcher 意图把任务迁回上屏（display 0）；`assertMainDisplayFocus()` 把系统输入焦点拉回上屏；`onSpeedChanged()` 同步原生速度条；`augmentMenus()` / `onMenuClicked()` 在原生菜单插入「显示/隐藏下屏」；`togglePanel()` 供按键布局的 DUAL_SCREEN 功能键调用。 |
-| `dualscreen/ControlPanelPresentation.java` | 副屏 `Presentation` 窗口：Material 深色风格 UI，含工具 / 存档 / 金手指三个页签；快速倍速按钮、快速存读档、暂停 / 菜单；存档行与读档行（每行 5 张卡片可左右滑动，缩略图与时间，长按二次确认删除）；金手指内嵌开关列表；开关面板的淡入淡出动画；触摸事件里调用焦点回拉。 |
+| `dualscreen/ControlPanelPresentation.java` | 副屏 `Presentation` 窗口：Material Design 3 深色 UI（64dp 两行顶栏、分段倍速按钮、tonal/outlined 按钮、底部导航栏、存档卡、金手指列表与 M3 开关、snackbar、圆角删除确认框），含工具 / 存档 / 金手指三个页签；图标读取 APK `assets/icons/` 下的 Material Symbols 位图；存档行与读档行（每行 5 张卡片可左右滑动，缩略图与时间，长按二次确认删除）；面板淡入淡出动画；触摸事件里调用焦点回拉。 |
+| `icons/*.png` | 面板使用的 Material Symbols 图标位图（打包进 APK 的 `assets/icons/`） |
+| `design/` | 副屏 UI 设计稿（工具 / 存档 / 金手指 / 空态 / 总览）与 Material Design 3 设计规范 |
 | `dualscreen/PanelActions.java` | 反射桥：`saveState` / `loadState`（走应用自己的 `SaveSlotUtils`，槽位 N ↔ `.ssN`，快速槽 `.ss0`）、`toggleFastForward` / `setSpeed` / `currentSpeed`、`togglePause` / `isPaused`（`GLRetroView.isRunning()`）、`openMenu`（`EmulatorMenuDialog`）、金手指读写（`.cht`）。 |
 | `dualscreen/PanelToast.java` | 轻量提示工具（使用 Activity context，避免 Presentation context 弹 Toast 时窗口类型不匹配崩溃）。 |
 

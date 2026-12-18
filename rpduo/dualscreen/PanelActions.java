@@ -420,6 +420,23 @@ final class PanelActions {
         }
     }
 
+    /** Cheat code type label (GameShark3 -> "GS3 / GameShark" etc.), null when unknown. */
+    String cheatType(Object entry) {
+        try {
+            Object v = field(entry, "type");
+            if (v == null) return null;
+            String n = String.valueOf(v);
+            if ("GameShark3".equals(n)) return "GS3 / GameShark";
+            if ("GameShark1or2".equals(n)) return "GS1/2 / GameShark";
+            if ("CodeBreaker".equals(n)) return "CodeBreaker";
+            if ("RawCode".equals(n)) return "Raw Code";
+            if ("AutoDetect".equals(n)) return "自动检测";
+            return n;
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
     boolean cheatEnabled(Object entry) {
         try {
             Object v = field(entry, "enabled");
